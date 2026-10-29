@@ -1,0 +1,18 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SECRET_KEY: sharebox-local-dev-key
+      DATABASE_URL: sqlite:////app/data/sharebox.db
+      STORAGE_DIR: /app/storage
+      MAX_UPLOAD_BYTES: "10485760"
+    volumes:
+      - sharebox-data:/app/data
+      - sharebox-files:/app/storage
+    restart: unless-stopped
+
+volumes:
+  sharebox-data:
+  sharebox-files:

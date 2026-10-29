@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {% endif %}ShareBox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">ShareBox</span>
+      </a>
+      {% if user is defined and user %}
+      <div class="topbar-meta">
+        <span class="pill">{{ user.username }} · {{ user.role }}</span>
+        <form method="post" action="/logout">
+          <button class="btn btn-ghost" type="submit">Sign out</button>
+        </form>
+      </div>
+      {% endif %}
+    </header>
+    <main class="main">
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+      <span>Private file sharing for small teams</span>
+    </footer>
+  </div>
+</body>
+</html>
